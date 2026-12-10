@@ -1,0 +1,57 @@
+The cost of the problem
+
+Picture a Delhi fast-charging hub at 7 pm. Cabs queue because the grid connection is full, and part of it is feeding swap packs that went onto fast chargers the moment they came back. The stationary battery next door sits near empty, because its fixed charging window never found spare grid room. At noon the same day, IEX power cost about Rs 2/kWh and no fleet had a reason to charge then.
+
+Across your five metros, that pattern adds up. In our simulated 2025, today's rules deliver 78.0% of the energy and swaps drivers ask for. The missing 787 GWh is about 72,000 charging sessions a day and roughly Rs 1,646 crore of lost sales a year. Losses in chargers, packs, batteries and wires take 10.0% of every unit bought. 3.4% of contracted renewable energy is curtailed, even though it is paid for under take-or-pay contracts. Mumbai MMR runs at a 10.4% EBITDA margin, under the 12% floor.
+
+What is breaking today
+
+Three things go wrong, and all three are about timing. The battery bank charges from 10:00 to 16:00 and discharges from 18:00 to 22:00, whatever the weather or the demand. Swap packs are charged at full speed the moment they return. Full speed wastes more energy as heat, and the packs then sit charged and cooled for hours. IEX purchases are a flat half of last week's load, bought at any price. So the network often pays the Rs 10/kWh evening cap when the DISCOM tariff is lower. Prices stay flat, so ride-hailing and logistics fleets have no reason to charge at noon instead of at 7 pm.
+
+Our idea
+
+We built GridPulse: one plan a day for every hub, battery and bid.
+
+How it works
+
+Step one is forecasting. For each city, quantile LightGBM models predict tomorrow's hourly demand for retail drivers, ride-hailing fleets, logistics fleets and swaps, plus solar and wind output and the IEX day-ahead price. A quantile model gives a low (P10), middle (P50) and high (P90) estimate rather than a single number. We trained on 2021 to 2024 and tested on 2025. Average demand error (WAPE, the weighted absolute percentage error) is 9.0%, against 10.6% for a same-hour-last-week forecast. Wind error falls from 88% to 33%, and price error from 16.5% to 11.9%. The models use day-ahead weather forecasts, so a coming heat wave or cloudy week shows up in the plan.
+
+Step two is planning. Each morning, before the IEX bidding window closes, a linear program for each city plans the next 24 hours. It has 504 variables: IEX purchase, DISCOM draw, renewable use, battery charge and discharge, fast and slow pack charging, charged-pack stock, energy served per segment, and fleet demand shifted between hours. It maximises margin and puts a heavy penalty on every unserved kWh. The constraints are the physics and the rules:
+an energy balance at each site;
+a grid connection limit that open-access power also flows through;
+charger and rack limits with 5% held back;
+battery charge with an 85% round trip and a wear cost of Rs 2.5 per kWh;
+pack stock that loses energy while idle and can only take charge into empty packs;
+renewable curtailment;
+the 20% daily price band.
+IEX volumes go in as limit-price bids, so if the market clears above the DISCOM tariff, the bid simply does not clear. The free HiGHS solver finishes each city-day in about 4 milliseconds, so the whole year of 1,825 solves took 9 seconds in total.
+
+Step three is correcting. Each hour, actual demand and weather replace the forecast. A short rule list keeps the plan safe. If the grid is short, it stops battery charging, then discharges the battery, then delays pack charging that is not needed for the next three hours, and only then turns cars away. If charged packs fall below the high forecast for the next three hours, it tops them up. Spare solar goes into the battery instead of being curtailed.
+
+Proof
+
+We ran today's rules and GridPulse through the same hourly simulator for all of 2025, with forecasts, not perfect knowledge. First we calibrated the simulator so that today's rules land on 78% reliability, 10% losses and a 12.5% network EBITDA margin. Then we switched on GridPulse and changed nothing else.
+
+Reliability rises from 78.0% to 88.2%. That is 1.5 points short of the 89.7% target, and a perfect-foresight run reaches only 88.4% with today's assets, so the rest of the gap is mostly hardware, not forecasting. Losses fall from 10.0% to 8.29%, a 17% cut against the 20% target. Even with perfect foresight losses only reach 8.18%, because most losses sit in chargers and wires that scheduling cannot touch. The weakest city's EBITDA margin goes from 10.4% to 19.1%, and network EBITDA from Rs 729 crore to Rs 1,292 crore, a gain of Rs 563 crore a year. Lost sessions fall from about 72,000 to 38,000 a day. Curtailed renewables fall from 3.4% to 3.0%. One number moves the wrong way: swap fill dips from 86.8% to 85.1%, because GridPulse gives cars the grid at peak and charges packs at the slower, more efficient rate. Tuning that balance is a pilot task.
+
+We then switched off one lever at a time to see what each is worth. Pricing and fleet shifting matter most for reliability (5.0 points and Rs 338 crore a year). Storage scheduling adds 3.5 points and cuts 1.89 points of losses. Limit-price IEX bidding is worth Rs 281 crore a year, mostly by avoiding the evening cap. Better forecasts add Rs 107 crore a year.
+
+We also stress-tested five 14-day shocks, keeping the forecasts blind to each shock so the test is harsh. Reliability improves in all five, by 4.0 to 11.3 points. The heat wave pushes today's rules down to 72.2%, while GridPulse holds 81.9%. In the IEX price spike (Rs 10/kWh cap), the weakest city's margin stays at 13.8% against 5.8% today, because limit bids refuse cap-priced power. The fleet surge is the hardest case. Reliability only rises from 66.6% to 70.6%, because the extra demand lands on a grid connection that is already full.
+
+Scale is not a problem. Each city plan is independent, so the work grows in a straight line with network size. At ten times today's network, 50 city-sized nodes, one planning day takes 0.22 seconds on a laptop.
+
+Where the targets stand
+
+We want to be clear about the gap. A perfect-foresight run, with exact knowledge of tomorrow, reaches 88.4% reliability with today's assets. GridPulse is within 0.2 points of that ceiling, so the remaining gap is mostly physical: the grid connection at peak. Extra packs or a bigger stationary battery do not move reliability in our runs. Only grid capacity does. The cheapest fix we tested is 3% more grid connection (about 12 MW, Rs 7 crore). With GridPulse it lifts reliability to 90.4%, above target, though losses rise to 8.50% because more packs are then fast-charged at peak. No option we tested meets the reliability and loss targets together. The optimiser makes this case for us, because it shows exactly which asset is binding and in which hour.
+
+Why it is practical
+
+Everything runs on free, standard tools: Python, LightGBM and HiGHS. The data it needs is hourly meter logs, swap logs, IEX prices and weather forecasts. We assume these already exist in your systems, and the pilot checks that. We estimate Rs 32 crore to build and integrate across five cities and Rs 6 crore a year to run. Counting only half the benefit in the pilot year, the payback is 1.4 months and the five-year NPV at an 11% discount rate is Rs 1,776 crore. If only a quarter of the simulated gain shows up and costs double, the NPV is still Rs 354 crore.
+
+GridPulse has fallbacks built in. If a solve fails or data is missing, that city runs today's rules for the day. The 5% reserve is a hard constraint, so priority fleets and emergency services are never planned away. Prices can never move more than 20% in a day.
+
+Our limits are plain. The data is simulated, demand flexibility and price response are assumptions, and we model each city as one node rather than hub by hub. The pilot exists to measure these.
+
+The next step
+
+We propose a three-month pilot in one city. It runs in shadow mode for a month, with GridPulse planning beside today's team and every decision logged. It then goes live for two months, with a target of plus five points of reliability. If the pilot holds, we roll out to all five cities within two quarters. GridPulse gets close to what today's assets allow, and a small grid upgrade closes the rest of the reliability gap.

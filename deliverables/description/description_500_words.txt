@@ -1,0 +1,15 @@
+Every evening your network turns customers away. In our simulated test year, today's rules deliver 78% of the energy and swaps drivers want. The other 22% is 787 GWh, about 72,000 lost charging sessions a day, and roughly Rs 1,646 crore of sales that walk away. Meanwhile Mumbai MMR runs at a 10.4% EBITDA margin, below the 12% floor.
+
+The cause is timing. The battery bank charges and discharges on a fixed clock. Every returned pack goes straight onto a fast charger at 7 pm, competing with cars for a grid connection that is already full. IEX power is bought as a flat share of last week's load, so the network pays the Rs 10/kWh evening cap when the DISCOM would be cheaper. Flat prices give fleets no reason to charge at noon.
+
+We built GridPulse: one plan a day for every hub, battery and bid.
+
+It works in three steps. First, it forecasts. Quantile LightGBM models predict tomorrow's demand per customer segment, solar and wind output, and the IEX price for each city, as a range. Second, it plans. A linear program per city, solved with the free HiGHS solver in about 4 milliseconds, decides how much to bid on IEX and at what price limit, when to charge the battery and the packs, and how much fleet charging to pull into cheap hours with a 15% discount. It keeps the 5% reserve and the 20% price band as hard rules. Third, it corrects. Each hour, simple rules protect near-term packs, use the battery when the grid is full and top up from the DISCOM.
+
+We tested it on unseen 2025 data, using forecasts, not perfect knowledge. Reliability rises from 78.0% to 88.2%. That is 1.5 points short of the 89.7% target, and a perfect-foresight run reaches only 88.4% with today's assets, so the rest of the gap is mostly hardware, not forecasting. Losses fall from 10.0% to 8.29%, a 17% cut against the 20% target. Even with perfect foresight losses only reach 8.18%, because most losses sit in chargers and wires that scheduling cannot touch. The lowest city EBITDA margin moves from 10.4% to 19.1%, and network EBITDA rises by Rs 563 crore a year. Pricing and fleet shifting do most of the work. It also beats today's rules in all five stress tests, from a heat wave to an IEX price spike.
+
+The data is simulated. We trust it because the same simulator reproduces today's 78% reliability and 10% losses before GridPulse touches anything.
+
+It runs on free tools: Python, LightGBM and HiGHS. The software costs about Rs 32 crore to build and Rs 6 crore a year to run, and pays back in 1.4 months. If a solve fails or data goes missing, that city runs today's rules for the day.
+
+The cheapest fix we tested is 3% more grid connection (about 12 MW, Rs 7 crore). With GridPulse it lifts reliability to 90.4%, above target, though losses rise to 8.50% because more packs are then fast-charged at peak. No option we tested meets the reliability and loss targets together. Our next step is a three-month pilot in one city, run in shadow mode first, then live.

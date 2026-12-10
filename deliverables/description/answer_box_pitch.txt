@@ -1,0 +1,29 @@
+GridPulse: one plan a day for every hub, battery and bid
+
+Every evening, this network turns customers away. In our simulated test year, today's rules deliver only 78% of the energy and swaps drivers ask for. That is about 72,000 lost charging sessions a day and roughly Rs 1,646 crore of sales walking off to a competitor. Mumbai, with the costliest DISCOM power, earns just a 10.4% EBITDA margin, below the 12% floor.
+
+The hubs are not short of chargers. The problem is timing. The battery bank charges and discharges on a fixed clock, whatever the weather. Swap packs go onto fast chargers the moment they come back, at 7 pm, fighting the cars for a grid connection that is already full. IEX power is bought as a flat share of last week's load, so the network pays the Rs 10/kWh evening cap even when the DISCOM is cheaper. And because prices never move, a logistics fleet that could happily charge at noon has no reason to.
+
+So we built GridPulse. The idea is simple: one plan a day for every hub, battery and bid.
+
+It works in three steps.
+
+First, it forecasts. Every morning, machine-learning models (quantile LightGBM) predict tomorrow's hourly demand for each customer type, the solar and wind output, and the IEX price, for each city. They give a low, middle and high estimate, so the plan knows how sure it is.
+
+Second, it plans. A small optimiser for each city (a linear program, solved by the free HiGHS solver in about 17 milliseconds) decides how much to bid on IEX and at what price limit, when to charge the battery and the swap packs, and how much fleet charging to pull into cheap midday hours with a 15% discount. The 5% reserve for priority fleets and the 20% daily price band are hard rules it cannot break.
+
+Third, it corrects. Every hour, simple rules compare the plan with reality. They protect the packs needed for the next three hours, use the battery when the grid is full, and top up from the DISCOM.
+
+We tested GridPulse on a full year of data the models had never seen, using forecasts, not hindsight:
+Reliability goes from 78.0% to 88.2%.
+Losses fall from 10.0% to 8.29%.
+The weakest city's EBITDA margin rises from 10.4% to 19.1%, and every city clears 12%, even in our five stress tests (heat wave, monsoon cloud, wind lull, IEX price spike and fleet surge).
+Network EBITDA rises by Rs 563 crore a year.
+
+We are honest about the gaps. Reliability is 1.5 points short of the 89.7% target, but even a perfect-knowledge run only reaches 88.4% with today's assets. The limit is the grid connection at peak, not the software. About 12 MW of extra grid connection (around Rs 7 crore) takes reliability to 90.4%. Losses miss the 8% target by 0.29 points, because most losses sit in chargers and wires that no schedule can remove.
+
+The data is simulated, and we say so plainly. Only the weather is real. We trust the results because the same simulator reproduces today's 78% reliability and 10% losses before GridPulse changes anything.
+
+It is practical. The tools are free (Python, LightGBM, HiGHS). The system costs about Rs 32 crore to build and Rs 6 crore a year to run, and pays back in under two months. If a forecast or a solve ever fails, that city simply runs today's rules for the day.
+
+Our next step is a three-month pilot in Hyderabad: one month in shadow mode beside the current team, then two months live. If it holds, all five cities follow within two quarters.

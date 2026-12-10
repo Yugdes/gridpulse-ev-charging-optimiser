@@ -1,0 +1,684 @@
+{
+ "calibration": {
+  "scale": 1.1,
+  "standby": 0.004,
+  "eta_pack_fast": 0.8513916015624999,
+  "grid_limit_factor": 0.32872314453124996,
+  "fixed_opex_lakh_per_mw": 236.831803376012
+ },
+ "baseline": {
+  "reliability_pct": 77.99997290120452,
+  "loss_pct": 9.99974972567844,
+  "revenue_cr": 5834.37367208784,
+  "ebitda_cr": 729.2967090109797,
+  "ebitda_margin_pct": 12.499999999999996,
+  "energy_cost_cr": 1851.8967993570197,
+  "curtail_pct": 3.3741315681025683,
+  "re_share_pct": 43.357897109653386,
+  "served_gwh": 2792.0190149145938,
+  "demand_gwh": 3579.512801178778,
+  "unserved_gwh": 787.4937862641845,
+  "min_cluster_margin_pct": 10.416808272339834,
+  "l_dist_pct": 1.5000000000000153,
+  "l_dc_pct": 4.282545628865451,
+  "l_pack_pct": 4.030714011550744,
+  "l_standby_pct": 0.18529318685064072,
+  "l_bess_pct": 0.006045178912590684
+ },
+ "ai": {
+  "reliability_pct": 88.22226906157073,
+  "loss_pct": 8.291914258276991,
+  "revenue_cr": 6321.2932939191105,
+  "ebitda_cr": 1292.449826484084,
+  "ebitda_margin_pct": 20.445971518634977,
+  "energy_cost_cr": 1754.803344569898,
+  "curtail_pct": 3.0148052534668603,
+  "re_share_pct": 39.21157005453372,
+  "served_gwh": 3157.535872884367,
+  "demand_gwh": 3579.068988444072,
+  "unserved_gwh": 421.5331155597051,
+  "min_cluster_margin_pct": 19.070306448254033,
+  "l_dist_pct": 1.5000000000000224,
+  "l_dc_pct": 4.5640572390603165,
+  "l_pack_pct": 1.9980178788387217,
+  "l_standby_pct": 0.12506434512989198,
+  "l_bess_pct": 0.11363997144921897
+ },
+ "baseline_clusters": [
+  {
+   "cluster": "DEL",
+   "reliability_pct": 77.79088243204914,
+   "loss_pct": 9.995681114764961,
+   "swap_fill_pct": 86.38340103288654,
+   "revenue_cr": 1632.833733210383,
+   "energy_cost_cr": 487.6105978049861,
+   "ebitda_cr": 234.45070639022737,
+   "ebitda_margin_pct": 14.358516830079449,
+   "curtail_pct": 3.69698209699129,
+   "re_share_pct": 43.33113687032042,
+   "iex_share_pct": 36.61545121111355,
+   "served_gwh": 781.6247889761682,
+   "demand_gwh": 1004.7768639967835,
+   "swaps_lakh": 993.2498863174294,
+   "unserved_sessions_per_day": 20379.184933389522
+  },
+  {
+   "cluster": "MUM",
+   "reliability_pct": 78.12740401873988,
+   "loss_pct": 10.002759131619134,
+   "swap_fill_pct": 86.90890592393242,
+   "revenue_cr": 1400.5851377287186,
+   "energy_cost_cr": 473.8657567506743,
+   "ebitda_cr": 145.8962684880874,
+   "ebitda_margin_pct": 10.416808272339834,
+   "curtail_pct": 3.5173772340265406,
+   "re_share_pct": 43.22155988398863,
+   "iex_share_pct": 35.96524629453832,
+   "served_gwh": 670.1353534005481,
+   "demand_gwh": 857.746858246829,
+   "swaps_lakh": 853.5732887132447,
+   "unserved_sessions_per_day": 17133.470762217436
+  },
+  {
+   "cluster": "BLR",
+   "reliability_pct": 78.10495767533693,
+   "loss_pct": 9.998792443499703,
+   "swap_fill_pct": 86.92233187546195,
+   "revenue_cr": 1167.4540016843746,
+   "energy_cost_cr": 364.50382008659767,
+   "ebitda_cr": 152.28443151134914,
+   "ebitda_margin_pct": 13.04414831690472,
+   "curtail_pct": 2.6763511918797858,
+   "re_share_pct": 43.61276816953803,
+   "iex_share_pct": 37.140494311571445,
+   "served_gwh": 558.704752784479,
+   "demand_gwh": 715.3255944480208,
+   "swaps_lakh": 710.9039244752768,
+   "unserved_sessions_per_day": 14303.273211282361
+  },
+  {
+   "cluster": "HYD",
+   "reliability_pct": 77.85742491405402,
+   "loss_pct": 10.000507122686024,
+   "swap_fill_pct": 86.65756674984847,
+   "revenue_cr": 875.703917402335,
+   "energy_cost_cr": 276.0384129167993,
+   "ebitda_cr": 111.63802269599698,
+   "ebitda_margin_pct": 12.74837539006986,
+   "curtail_pct": 4.128957033808312,
+   "re_share_pct": 43.097592816262356,
+   "iex_share_pct": 37.260149566887726,
+   "served_gwh": 419.02079471814767,
+   "demand_gwh": 538.1898966998976,
+   "swaps_lakh": 533.4666371959873,
+   "unserved_sessions_per_day": 10883.023012031957
+  },
+  {
+   "cluster": "CHE",
+   "reliability_pct": 78.22092446865993,
+   "loss_pct": 10.003557962800617,
+   "swap_fill_pct": 87.10657691057524,
+   "revenue_cr": 757.7968820620292,
+   "energy_cost_cr": 249.8782117979622,
+   "ebitda_cr": 85.02727992531877,
+   "ebitda_margin_pct": 11.220325912921727,
+   "curtail_pct": 2.609556092397482,
+   "re_share_pct": 43.575690333725966,
+   "iex_share_pct": 36.872470118646014,
+   "served_gwh": 362.53332503525087,
+   "demand_gwh": 463.4735877872472,
+   "swaps_lakh": 461.9562978187034,
+   "unserved_sessions_per_day": 9218.288835798752
+  }
+ ],
+ "ai_clusters": [
+  {
+   "cluster": "DEL",
+   "reliability_pct": 88.02897518028898,
+   "loss_pct": 8.223624174935356,
+   "swap_fill_pct": 83.59467536086139,
+   "revenue_cr": 1765.9554723636359,
+   "energy_cost_cr": 458.22907763371046,
+   "ebitda_cr": 392.03501756361834,
+   "ebitda_margin_pct": 22.199598104186663,
+   "curtail_pct": 3.0967997550336768,
+   "re_share_pct": 39.292109919322215,
+   "iex_share_pct": 26.263754749218464,
+   "served_gwh": 884.4205696300398,
+   "demand_gwh": 1004.6925660768966,
+   "swaps_lakh": 961.1226470360654,
+   "unserved_sessions_per_day": 10983.743967749477
+  },
+  {
+   "cluster": "MUM",
+   "reliability_pct": 88.32074172360173,
+   "loss_pct": 8.337130942772502,
+   "swap_fill_pct": 85.51850711604547,
+   "revenue_cr": 1518.3718398320855,
+   "energy_cost_cr": 441.701305748546,
+   "ebitda_cr": 290.4835979175473,
+   "ebitda_margin_pct": 19.13125561849668,
+   "curtail_pct": 3.2308201420040477,
+   "re_share_pct": 39.0586314560148,
+   "iex_share_pct": 50.30370297957422,
+   "served_gwh": 757.527067648931,
+   "demand_gwh": 857.7000745981044,
+   "swaps_lakh": 839.8693573900539,
+   "unserved_sessions_per_day": 9148.219812709889
+  },
+  {
+   "cluster": "BLR",
+   "reliability_pct": 88.32165820371924,
+   "loss_pct": 8.309067551673234,
+   "swap_fill_pct": 85.51582959732396,
+   "revenue_cr": 1265.8247062489675,
+   "energy_cost_cr": 351.3883985777774,
+   "ebitda_cr": 259.3738435037724,
+   "ebitda_margin_pct": 20.490502533512544,
+   "curtail_pct": 2.649547253223869,
+   "re_share_pct": 39.308834060701045,
+   "iex_share_pct": 39.16369332837482,
+   "served_gwh": 631.6892728067257,
+   "demand_gwh": 715.214462289302,
+   "swaps_lakh": 699.3228736467347,
+   "unserved_sessions_per_day": 7627.8711856234095
+  },
+  {
+   "cluster": "HYD",
+   "reliability_pct": 88.03355935928008,
+   "loss_pct": 8.2955586148409,
+   "swap_fill_pct": 85.18920930191922,
+   "revenue_cr": 949.2644708584711,
+   "energy_cost_cr": 264.1208909042877,
+   "ebitda_cr": 193.82294223176623,
+   "ebitda_margin_pct": 20.418223601741005,
+   "curtail_pct": 3.3648295173932357,
+   "re_share_pct": 39.15731078890467,
+   "iex_share_pct": 39.928472537086634,
+   "served_gwh": 473.6677367477461,
+   "demand_gwh": 538.0536015982572,
+   "swaps_lakh": 524.3410124926273,
+   "unserved_sessions_per_day": 5879.98765758092
+  },
+  {
+   "cluster": "CHE",
+   "reliability_pct": 88.52479343157694,
+   "loss_pct": 8.32485601459262,
+   "swap_fill_pct": 85.53432261377198,
+   "revenue_cr": 821.8768046159507,
+   "energy_cost_cr": 239.36367170557625,
+   "ebitda_cr": 156.73442526737986,
+   "ebitda_margin_pct": 19.070306448254033,
+   "curtail_pct": 2.594558228494449,
+   "re_share_pct": 39.23346186058238,
+   "iex_share_pct": 46.43834446077456,
+   "served_gwh": 410.2312260509241,
+   "demand_gwh": 463.4082838815119,
+   "swaps_lakh": 453.5817988808991,
+   "unserved_sessions_per_day": 4856.352313295693
+  }
+ ],
+ "levers": [
+  {
+   "lever": "forecast",
+   "reliability_pts": 0.4340560682817056,
+   "loss_pts": 0.03523958146438311,
+   "ebitda_cr": 106.95624659692658
+  },
+  {
+   "lever": "storage",
+   "reliability_pts": 3.465332748165153,
+   "loss_pts": 1.8921404277513236,
+   "ebitda_cr": 12.162665209772058
+  },
+  {
+   "lever": "pricing",
+   "reliability_pts": 5.0209518059785125,
+   "loss_pts": 0.7106018396918348,
+   "ebitda_cr": 338.0944129301804
+  },
+  {
+   "lever": "bidding",
+   "reliability_pts": 0.14437185301220268,
+   "loss_pts": -0.08405232932614304,
+   "ebitda_cr": 280.79489450129574
+  }
+ ],
+ "stress": [
+  {
+   "scenario": "Heat wave (+15% demand, +25% IEX, 14 days in May)",
+   "baseline_reliability": 72.18513592637662,
+   "baseline_loss": 9.836721845792344,
+   "baseline_margin": 8.961592351923132,
+   "baseline_min_cluster_margin": 6.58472606258713,
+   "ai_reliability": 81.87739153347964,
+   "ai_loss": 7.769978848359815,
+   "ai_margin": 21.13864435404983,
+   "ai_min_cluster_margin": 18.2364124911468
+  },
+  {
+   "scenario": "Monsoon cloud cover (solar -55%, 14 days in July)",
+   "baseline_reliability": 77.22765255417754,
+   "baseline_loss": 9.91727170788979,
+   "baseline_margin": 13.156230341360455,
+   "baseline_min_cluster_margin": 10.260612533514156,
+   "ai_reliability": 87.20467991602592,
+   "ai_loss": 7.979079616580634,
+   "ai_margin": 20.323341953227512,
+   "ai_min_cluster_margin": 17.742258869396426
+  },
+  {
+   "scenario": "Wind lull (wind -70%, 14 days in August)",
+   "baseline_reliability": 77.70946781647552,
+   "baseline_loss": 9.911007017304078,
+   "baseline_margin": 11.103855492128567,
+   "baseline_min_cluster_margin": 7.513097682350812,
+   "ai_reliability": 89.01697746472048,
+   "ai_loss": 8.089835672794099,
+   "ai_margin": 22.96306766809563,
+   "ai_min_cluster_margin": 20.539595782359964
+  },
+  {
+   "scenario": "IEX price spike to the Rs 10 cap (evenings, x1.6 rest, 14 days in Oct)",
+   "baseline_reliability": 76.30908410033179,
+   "baseline_loss": 9.893963576074405,
+   "baseline_margin": 8.332571017510375,
+   "baseline_min_cluster_margin": 5.778942863561362,
+   "ai_reliability": 86.22038358433655,
+   "ai_loss": 7.893666377821769,
+   "ai_margin": 18.103762197398158,
+   "ai_min_cluster_margin": 13.779352006162682
+  },
+  {
+   "scenario": "Fleet demand surge (+25% ride, logistics, swaps, 14 days in Dec)",
+   "baseline_reliability": 66.553136624894,
+   "baseline_loss": 9.836894300566524,
+   "baseline_margin": 17.41541037935264,
+   "baseline_min_cluster_margin": 13.480362580114388,
+   "ai_reliability": 70.58028801257609,
+   "ai_loss": 7.6820354237540425,
+   "ai_margin": 19.2347007217303,
+   "ai_min_cluster_margin": 16.064274172440506
+  }
+ ],
+ "scaling": [
+  {
+   "network_x": 1,
+   "nodes": 5,
+   "lp_vars_per_node": 504,
+   "sec_per_node_day": 0.004296289999911096,
+   "sec_per_planning_day": 0.02148144999955548,
+   "min_per_year_serial": 0.13067882083062918
+  },
+  {
+   "network_x": 2,
+   "nodes": 10,
+   "lp_vars_per_node": 504,
+   "sec_per_node_day": 0.004532835000281921,
+   "sec_per_planning_day": 0.04532835000281921,
+   "min_per_year_serial": 0.27574746251715015
+  },
+  {
+   "network_x": 5,
+   "nodes": 25,
+   "lp_vars_per_node": 504,
+   "sec_per_node_day": 0.00441231400007382,
+   "sec_per_planning_day": 0.1103078500018455,
+   "min_per_year_serial": 0.67103942084456
+  },
+  {
+   "network_x": 10,
+   "nodes": 50,
+   "lp_vars_per_node": 504,
+   "sec_per_node_day": 0.004393045999895548,
+   "sec_per_planning_day": 0.21965229999477742,
+   "min_per_year_serial": 1.3362181583015627
+  }
+ ],
+ "upgrades": [
+  {
+   "option": "AI only (no new assets)",
+   "reliability_pct": 88.22226906157073,
+   "loss_pct": 8.291914258276991,
+   "ebitda_cr": 1292.449826484084,
+   "min_cluster_margin_pct": 19.070306448254033,
+   "asset_capex_cr": 0.0,
+   "extra_ebitda_vs_ai_cr": 0.0
+  },
+  {
+   "option": "AI + 25% more swap packs",
+   "reliability_pct": 88.15426888509091,
+   "loss_pct": 8.39843721070558,
+   "ebitda_cr": 1426.7085073873843,
+   "min_cluster_margin_pct": 20.586395387068247,
+   "asset_capex_cr": 72.0,
+   "extra_ebitda_vs_ai_cr": 134.25868090330027
+  },
+  {
+   "option": "AI + 50% stationary battery",
+   "reliability_pct": 88.25011815451845,
+   "loss_pct": 8.316355303507658,
+   "ebitda_cr": 1293.1854105720888,
+   "min_cluster_margin_pct": 19.07782841010892,
+   "asset_capex_cr": 270.0,
+   "extra_ebitda_vs_ai_cr": 0.7355840880047708
+  },
+  {
+   "option": "AI + 3% grid connection",
+   "reliability_pct": 90.4108962773674,
+   "loss_pct": 8.499178595503912,
+   "ebitda_cr": 1379.1107702219508,
+   "min_cluster_margin_pct": 19.985872027529457,
+   "asset_capex_cr": 7.100419921875004,
+   "extra_ebitda_vs_ai_cr": 86.66094373786677
+  },
+  {
+   "option": "AI + 5% grid connection",
+   "reliability_pct": 91.71851771666903,
+   "loss_pct": 8.663097887760784,
+   "ebitda_cr": 1435.28672502192,
+   "min_cluster_margin_pct": 20.523199395673185,
+   "asset_capex_cr": 11.834033203125008,
+   "extra_ebitda_vs_ai_cr": 142.83689853783585
+  },
+  {
+   "option": "AI + 10% grid connection",
+   "reliability_pct": 94.3868319032558,
+   "loss_pct": 9.08541387841924,
+   "ebitda_cr": 1563.3148321357692,
+   "min_cluster_margin_pct": 21.628430757083315,
+   "asset_capex_cr": 23.668066406250016,
+   "extra_ebitda_vs_ai_cr": 270.8650056516851
+  }
+ ],
+ "oracle": {
+  "reliability_pct": 88.41947989496515,
+  "loss_pct": 8.177397513632366,
+  "revenue_cr": 6314.425583797483,
+  "ebitda_cr": 1323.2067292088486,
+  "ebitda_margin_pct": 20.955298493090716,
+  "energy_cost_cr": 1720.6079706782032,
+  "curtail_pct": 2.935695244216842,
+  "re_share_pct": 39.20564180811043,
+  "served_gwh": 3164.5359431360907,
+  "demand_gwh": 3579.0031188775274,
+  "unserved_gwh": 414.46717574143645,
+  "min_cluster_margin_pct": 19.761771645118987,
+  "l_dist_pct": 1.5000000000000229,
+  "l_dc_pct": 4.591234696680011,
+  "l_pack_pct": 1.8750245058033397,
+  "l_standby_pct": 0.1199259317863812,
+  "l_bess_pct": 0.0998447147508813
+ },
+ "economics": [
+  {
+   "case": "Central case",
+   "annual_net_benefit_cr": 557.1531174731043,
+   "capex_cr": 32.0,
+   "payback_months": 1.3784361532125393,
+   "npv_5yr_cr": 1776.2106725073154
+  },
+  {
+   "case": "Only 50% of gain realised",
+   "annual_net_benefit_cr": 275.57655873655216,
+   "capex_cr": 32.0,
+   "payback_months": 2.7868843544642656,
+   "npv_5yr_cr": 862.3689965520606
+  },
+  {
+   "case": "Only 25% of gain realised",
+   "annual_net_benefit_cr": 134.78827936827608,
+   "capex_cr": 32.0,
+   "payback_months": 5.697824793071417,
+   "npv_5yr_cr": 405.4481585744333
+  },
+  {
+   "case": "Cost doubles",
+   "annual_net_benefit_cr": 551.1531174731043,
+   "capex_cr": 64.0,
+   "payback_months": 2.7868843544642656,
+   "npv_5yr_cr": 1724.7379931041212
+  },
+  {
+   "case": "25% of gain and cost doubles",
+   "annual_net_benefit_cr": 128.78827936827608,
+   "capex_cr": 64.0,
+   "payback_months": 11.926551139081038,
+   "npv_5yr_cr": 353.9754791712393
+  }
+ ],
+ "ebitda_gain_cr": 563.1531174731043,
+ "ai_year_runtime_s": 9.046589851379395,
+ "lp_solves": 1825,
+ "lp_fail": 0,
+ "lp_seconds": 7.614148400025442,
+ "forecast_errors": [
+  {
+   "target": "d_retail",
+   "cluster": "DEL",
+   "wape_lgbm": 9.600637952689414,
+   "wape_naive": 10.761256606105936,
+   "p10_p90_coverage": 71.27853881278538
+  },
+  {
+   "target": "d_retail",
+   "cluster": "MUM",
+   "wape_lgbm": 8.96762507923433,
+   "wape_naive": 10.55076164809333,
+   "p10_p90_coverage": 75.61643835616438
+  },
+  {
+   "target": "d_retail",
+   "cluster": "BLR",
+   "wape_lgbm": 8.083309468159387,
+   "wape_naive": 9.60994348540648,
+   "p10_p90_coverage": 79.40639269406392
+  },
+  {
+   "target": "d_retail",
+   "cluster": "HYD",
+   "wape_lgbm": 8.597882096816317,
+   "wape_naive": 10.537957335265242,
+   "p10_p90_coverage": 78.29908675799086
+  },
+  {
+   "target": "d_retail",
+   "cluster": "CHE",
+   "wape_lgbm": 8.488214788872934,
+   "wape_naive": 9.872778445859987,
+   "p10_p90_coverage": 79.63470319634703
+  },
+  {
+   "target": "d_ride",
+   "cluster": "DEL",
+   "wape_lgbm": 9.724780797235423,
+   "wape_naive": 10.861501845539138,
+   "p10_p90_coverage": 70.18264840182648
+  },
+  {
+   "target": "d_ride",
+   "cluster": "MUM",
+   "wape_lgbm": 8.969599289170734,
+   "wape_naive": 10.680269232729788,
+   "p10_p90_coverage": 73.92694063926942
+  },
+  {
+   "target": "d_ride",
+   "cluster": "BLR",
+   "wape_lgbm": 8.315056338843208,
+   "wape_naive": 10.002396530247044,
+   "p10_p90_coverage": 78.9041095890411
+  },
+  {
+   "target": "d_ride",
+   "cluster": "HYD",
+   "wape_lgbm": 8.716368451723374,
+   "wape_naive": 10.720244133525338,
+   "p10_p90_coverage": 76.26712328767124
+  },
+  {
+   "target": "d_ride",
+   "cluster": "CHE",
+   "wape_lgbm": 8.826641730331108,
+   "wape_naive": 10.24022174561874,
+   "p10_p90_coverage": 77.91095890410958
+  },
+  {
+   "target": "d_logistics",
+   "cluster": "DEL",
+   "wape_lgbm": 9.55582909619033,
+   "wape_naive": 10.452812872874444,
+   "p10_p90_coverage": 70.84474885844749
+  },
+  {
+   "target": "d_logistics",
+   "cluster": "MUM",
+   "wape_lgbm": 8.858482199933624,
+   "wape_naive": 10.419262019987956,
+   "p10_p90_coverage": 74.44063926940639
+  },
+  {
+   "target": "d_logistics",
+   "cluster": "BLR",
+   "wape_lgbm": 8.194462160106864,
+   "wape_naive": 9.747110095076724,
+   "p10_p90_coverage": 79.28082191780823
+  },
+  {
+   "target": "d_logistics",
+   "cluster": "HYD",
+   "wape_lgbm": 8.728042964857313,
+   "wape_naive": 10.4634432690513,
+   "p10_p90_coverage": 78.23059360730593
+  },
+  {
+   "target": "d_logistics",
+   "cluster": "CHE",
+   "wape_lgbm": 8.62883922485398,
+   "wape_naive": 10.072901976304784,
+   "p10_p90_coverage": 78.85844748858447
+  },
+  {
+   "target": "d_swap",
+   "cluster": "DEL",
+   "wape_lgbm": 10.214050978939444,
+   "wape_naive": 11.56321448154049,
+   "p10_p90_coverage": 71.84931506849314
+  },
+  {
+   "target": "d_swap",
+   "cluster": "MUM",
+   "wape_lgbm": 9.580210304265393,
+   "wape_naive": 11.478987130853648,
+   "p10_p90_coverage": 75.18264840182648
+  },
+  {
+   "target": "d_swap",
+   "cluster": "BLR",
+   "wape_lgbm": 8.933131030455684,
+   "wape_naive": 10.76283565200452,
+   "p10_p90_coverage": 78.48173515981736
+  },
+  {
+   "target": "d_swap",
+   "cluster": "HYD",
+   "wape_lgbm": 9.401715379056574,
+   "wape_naive": 11.439850990808957,
+   "p10_p90_coverage": 78.17351598173516
+  },
+  {
+   "target": "d_swap",
+   "cluster": "CHE",
+   "wape_lgbm": 9.18869477423923,
+   "wape_naive": 10.94022796576741,
+   "p10_p90_coverage": 79.40639269406392
+  },
+  {
+   "target": "cf_solar",
+   "cluster": "DEL",
+   "wape_lgbm": 5.901418313528857,
+   "wape_naive": 18.124201424251147,
+   "p10_p90_coverage": 87.48858447488584
+  },
+  {
+   "target": "cf_solar",
+   "cluster": "MUM",
+   "wape_lgbm": 5.600979260123381,
+   "wape_naive": 19.632211298990597,
+   "p10_p90_coverage": 87.18036529680366
+  },
+  {
+   "target": "cf_solar",
+   "cluster": "BLR",
+   "wape_lgbm": 6.947425681494263,
+   "wape_naive": 21.58923913465379,
+   "p10_p90_coverage": 87.86529680365297
+  },
+  {
+   "target": "cf_solar",
+   "cluster": "HYD",
+   "wape_lgbm": 6.120343964459611,
+   "wape_naive": 20.450632449347843,
+   "p10_p90_coverage": 87.99086757990867
+  },
+  {
+   "target": "cf_solar",
+   "cluster": "CHE",
+   "wape_lgbm": 6.665381433622029,
+   "wape_naive": 21.41311707007033,
+   "p10_p90_coverage": 87.81963470319634
+  },
+  {
+   "target": "cf_wind",
+   "cluster": "DEL",
+   "wape_lgbm": 39.05626811990934,
+   "wape_naive": 105.35642168868338,
+   "p10_p90_coverage": 79.36073059360731
+  },
+  {
+   "target": "cf_wind",
+   "cluster": "MUM",
+   "wape_lgbm": 31.580324285681083,
+   "wape_naive": 95.28720643602747,
+   "p10_p90_coverage": 77.86529680365297
+  },
+  {
+   "target": "cf_wind",
+   "cluster": "BLR",
+   "wape_lgbm": 28.99589429862589,
+   "wape_naive": 76.95988677047907,
+   "p10_p90_coverage": 78.43607305936074
+  },
+  {
+   "target": "cf_wind",
+   "cluster": "HYD",
+   "wape_lgbm": 31.705650356450956,
+   "wape_naive": 84.26528972382734,
+   "p10_p90_coverage": 78.162100456621
+  },
+  {
+   "target": "cf_wind",
+   "cluster": "CHE",
+   "wape_lgbm": 32.556992363319395,
+   "wape_naive": 79.7447381513604,
+   "p10_p90_coverage": 80.04566210045661
+  },
+  {
+   "target": "iex",
+   "cluster": "ALL",
+   "wape_lgbm": 11.913563171451232,
+   "wape_naive": 16.493214878580012,
+   "p10_p90_coverage": 70.5365296803653
+  }
+ ],
+ "capacity": {
+  "total_mw": 1200.0,
+  "dc_mw": 720.0,
+  "swap_mw": 480.0,
+  "bess_mwh": 360.0,
+  "pack_mwh": 240.0,
+  "grid_mw": 394.46777343749994,
+  "re_solar_mw": 432.95832698454956,
+  "re_wind_mw": 304.20549442623366
+ }
+}

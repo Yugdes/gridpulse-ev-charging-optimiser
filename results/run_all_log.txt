@@ -1,0 +1,41 @@
+...                                                                      [100%]
+3 passed in 2.20s
+1/6 data (weather cached in data/weather/)
+   weather source: {'Open-Meteo archive (real)'}
+2/6 forecasts (quantile LightGBM vs seasonal-naive)
+  forecast d_retail done 5s
+  forecast d_ride done 10s
+  forecast d_logistics done 15s
+  forecast d_swap done 19s
+  forecast cf_solar done 24s
+  forecast cf_wind done 28s
+  forecast iex done 33s
+3/6 calibration, simulation, levers, stress tests, scaling, economics
+  calibrated: {'scale': 1.1, 'standby': 0.004, 'eta_pack_fast': 0.8514, 'grid_limit_factor': 0.3287, 'fixed_opex_lakh_per_mw': 236.8318} 51s
+  baseline 78.0% -> AI 88.2%, loss 10.00 -> 8.29, AI year 9s
+  lever off: forecast 87.8 8.33 1185
+  lever off: storage 84.8 10.18 1280
+  lever off: pricing 83.2 9.0 954
+  lever off: bidding 88.1 8.21 1012
+  stress: Heat wave (+15% demand, +25% IEX, 14 day 72.2 -> 81.9
+  stress: Monsoon cloud cover (solar -55%, 14 days 77.2 -> 87.2
+  stress: Wind lull (wind -70%, 14 days in August) 77.7 -> 89.0
+  stress: IEX price spike to the Rs 10 cap (evenin 76.3 -> 86.2
+  stress: Fleet demand surge (+25% ride, logistics 66.6 -> 70.6
+  upgrade: AI only (no new assets) 88.2 8.29
+  upgrade: AI + 25% more swap packs 88.2 8.4
+  upgrade: AI + 50% stationary battery 88.3 8.32
+  upgrade: AI + 3% grid connection 90.4 8.5
+  upgrade: AI + 5% grid connection 91.7 8.66
+  upgrade: AI + 10% grid connection 94.4 9.09
+  oracle: 88.42 8.18
+  pipeline done 152s
+4/6 tests
+5/6 dashboard and texts
+    D:\Desktop\EROH R2\deliverables\dashboard\GridPulse_dashboard.html
+    description_150_words.txt: 144 words
+    description_500_words.txt: 531 words
+    description_1500_words.txt: 1466 words
+6/6 report PDF
+    D:\Desktop\EROH R2\deliverables\EROH_R2_GridPulse_Report.pdf
+done in 3.2 min; tests passed
